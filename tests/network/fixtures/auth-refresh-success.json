@@ -1,0 +1,48 @@
+{
+  "name": "401 refresh success",
+  "labels": ["auth/401-refresh-success", "policy/auth"],
+  "policy": {
+    "type": "auth-refresh"
+  },
+  "steps": [
+    {
+      "request": {
+        "name": "primary",
+        "method": "GET",
+        "path": "/me"
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "error": "expired"
+        }
+      }
+    },
+    {
+      "request": {
+        "name": "refresh",
+        "method": "POST",
+        "path": "/auth/refresh"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "token": "fresh-token"
+        }
+      }
+    },
+    {
+      "request": {
+        "name": "primary",
+        "method": "GET",
+        "path": "/me"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "user-1"
+        }
+      }
+    }
+  ]
+}

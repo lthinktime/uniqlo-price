@@ -1,0 +1,14 @@
+{
+  "name": "foundation rate limit 429",
+  "labels": ["foundation/rate-limit-429"],
+  "request": {
+    "method": "GET",
+    "path": "/fault/rate-limit"
+  },
+  "response": {
+    "status": 429,
+    "body": {
+      "error": "too many requests"
+    }
+  }
+}

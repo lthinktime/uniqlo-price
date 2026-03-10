@@ -1,0 +1,14 @@
+{
+  "name": "foundation server error 500",
+  "labels": ["foundation/server-500"],
+  "request": {
+    "method": "GET",
+    "path": "/fault/server-error"
+  },
+  "response": {
+    "status": 500,
+    "body": {
+      "error": "internal error"
+    }
+  }
+}

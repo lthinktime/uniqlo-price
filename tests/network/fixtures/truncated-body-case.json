@@ -1,0 +1,15 @@
+{
+  "name": "foundation truncated body",
+  "labels": ["foundation/truncated-body"],
+  "request": {
+    "method": "GET",
+    "path": "/fault/truncated"
+  },
+  "response": {
+    "status": 200,
+    "truncateAfterBytes": 12,
+    "body": {
+      "message": "this body will be truncated"
+    }
+  }
+}

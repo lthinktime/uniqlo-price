@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UNIQLO 跨地区比价</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero card">
+        <div class="hero-copy">
+          <span class="eyebrow">UNIQLO Price PoC</span>
+          <h1>输入商品番号，查看中国大陆 / 中国香港 / 日本价格对比</h1>
+          <p class="muted">
+            先按 6 位商品番号做强匹配，展示各地原币价格、折算人民币价格和当前最低价地区。
+          </p>
+        </div>
+        <div class="hero-note">
+          <div class="note-label">支持格式</div>
+          <div class="note-value">483835 / 484150</div>
+          <div class="note-sub">每行一个，或用空格、逗号分隔</div>
+        </div>
+      </section>
+
+      <section class="layout">
+        <form id="search-form" class="card form-panel">
+          <label class="field">
+            <span class="field-label">商品番号</span>
+            <textarea
+              id="codes"
+              name="codes"
+              rows="8"
+              placeholder="483835&#10;484150"
+            >483835
+484150</textarea>
+          </label>
+
+          <div class="field-row">
+            <label class="checkbox">
+              <input type="checkbox" name="regions" value="jp" checked />
+              <span>日本</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="regions" value="hk" checked />
+              <span>中国香港</span>
+            </label>
+            <label class="checkbox">
+              <input type="checkbox" name="regions" value="cn" checked />
+              <span>中国大陆</span>
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="submit-btn" class="btn" type="submit">开始比价</button>
+            <button id="sample-btn" class="btn ghost" type="button">填充示例</button>
+          </div>
+
+          <p class="help">
+            页面会调用本地 `/api/compare`。如果某个区域未找到商品，会保留失败状态，便于后续调试页面规则。
+          </p>
+        </form>
+
+        <aside class="card side-panel">
+          <div class="side-title">当前结果</div>
+          <div class="metric-grid">
+            <div class="metric">
+              <div class="metric-label">查询商品</div>
+              <div id="metric-total" class="metric-value">0</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">已命中区域</div>
+              <div id="metric-found" class="metric-value">0</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">汇率来源</div>
+              <div id="metric-fx" class="metric-value metric-small">-</div>
+            </div>
+          </div>
+          <div id="status" class="status">等待查询</div>
+        </aside>
+      </section>
+
+      <section id="summary" class="summary-grid"></section>
+
+      <section class="card table-panel">
+        <div class="section-head">
+          <h2>价格对比</h2>
+          <div id="captured-at" class="section-meta">暂无结果</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="result-table">
+            <thead>
+              <tr>
+                <th>商品番号</th>
+                <th>日本</th>
+                <th>中国香港</th>
+                <th>中国大陆</th>
+                <th>最低价地区</th>
+              </tr>
+            </thead>
+            <tbody id="result-body">
+              <tr>
+                <td colspan="5" class="empty">输入商品番号后开始查询。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

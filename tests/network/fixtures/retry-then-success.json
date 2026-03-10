@@ -1,0 +1,36 @@
+{
+  "name": "retry after transient 500",
+  "labels": ["retry/transient-500", "policy/retry"],
+  "policy": {
+    "type": "retry",
+    "maxRetries": 2
+  },
+  "steps": [
+    {
+      "request": {
+        "name": "primary",
+        "method": "GET",
+        "path": "/orders"
+      },
+      "response": {
+        "status": 500,
+        "body": {
+          "error": "temporary"
+        }
+      }
+    },
+    {
+      "request": {
+        "name": "primary",
+        "method": "GET",
+        "path": "/orders"
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "items": []
+        }
+      }
+    }
+  ]
+}

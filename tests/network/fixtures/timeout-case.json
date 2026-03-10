@@ -1,0 +1,15 @@
+{
+  "name": "foundation timeout",
+  "labels": ["foundation/timeout"],
+  "request": {
+    "method": "GET",
+    "path": "/fault/timeout"
+  },
+  "response": {
+    "status": 200,
+    "delayMs": 120,
+    "body": {
+      "ok": true
+    }
+  }
+}

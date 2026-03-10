@@ -1,0 +1,18 @@
+{
+  "name": "login profile success",
+  "labels": ["replay/login-profile"],
+  "request": {
+    "method": "GET",
+    "path": "/login/profile"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "id": "user-1",
+      "name": "Replay User"
+    }
+  }
+}

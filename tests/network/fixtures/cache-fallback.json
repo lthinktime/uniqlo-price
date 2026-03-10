@@ -1,0 +1,25 @@
+{
+  "name": "fallback to stale cache",
+  "labels": ["cache/network-fail-use-stale", "policy/cache"],
+  "policy": {
+    "type": "cache-fallback",
+    "allowStaleCache": true
+  },
+  "cache": {
+    "body": {
+      "items": ["cached-item"]
+    }
+  },
+  "steps": [
+    {
+      "request": {
+        "name": "network",
+        "method": "GET",
+        "path": "/feed/home"
+      },
+      "response": {
+        "error": "timeout"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "foundation auth 401",
+  "labels": ["foundation/auth-401"],
+  "request": {
+    "method": "GET",
+    "path": "/fault/auth"
+  },
+  "response": {
+    "status": 401,
+    "body": {
+      "error": "token expired"
+    }
+  }
+}
