@@ -34,7 +34,7 @@ node server.js
 打开：
 
 ```text
-http://localhost:3000
+http://localhost:443
 ```
 
 ### 2. 使用 CLI

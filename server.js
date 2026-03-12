@@ -7,7 +7,7 @@ const { URL } = require("url");
 
 const { buildRegionConfigs, compareCodes, normalizeCode } = require("./scripts/uniqlo-compare-lib");
 
-const PORT = Number(process.env.PORT || 3000);
+const PORT = Number(process.env.PORT || 443);
 const ROOT = __dirname;
 
 const MIME_TYPES = {
